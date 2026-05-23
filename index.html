@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris Duel — Player vs Bot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Tetris <span class="accent">Duel</span></h1>
+      <div class="topbar-right">
+        <label class="difficulty">
+          Bot difficulty
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+          </select>
+        </label>
+        <button id="start-btn" class="primary">New Game</button>
+        <button id="pause-btn">Pause</button>
+      </div>
+    </header>
+
+    <main class="arena">
+      <!-- Player side -->
+      <section class="player-panel" data-side="player">
+        <div class="panel-header">
+          <h2>You</h2>
+          <span class="status" id="player-status">Press Start</span>
+        </div>
+        <div class="play-area">
+          <canvas id="player-board" width="300" height="600"></canvas>
+          <aside class="sidebar">
+            <div class="card">
+              <div class="card-label">Score</div>
+              <div class="card-value" id="player-score">0</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Lines</div>
+              <div class="card-value" id="player-lines">0</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Level</div>
+              <div class="card-value" id="player-level">0</div>
+            </div>
+            <div class="card next-card">
+              <div class="card-label">Next</div>
+              <canvas id="player-next" width="120" height="120"></canvas>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="vs">VS</div>
+
+      <!-- Bot side -->
+      <section class="player-panel" data-side="bot">
+        <div class="panel-header">
+          <h2>Bot <span class="bot-tag" id="bot-difficulty-tag">Medium</span></h2>
+          <span class="status" id="bot-status">Idle</span>
+        </div>
+        <div class="play-area">
+          <canvas id="bot-board" width="300" height="600"></canvas>
+          <aside class="sidebar">
+            <div class="card">
+              <div class="card-label">Score</div>
+              <div class="card-value" id="bot-score">0</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Lines</div>
+              <div class="card-value" id="bot-lines">0</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Level</div>
+              <div class="card-value" id="bot-level">0</div>
+            </div>
+            <div class="card next-card">
+              <div class="card-label">Next</div>
+              <canvas id="bot-next" width="120" height="120"></canvas>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls-help">
+      <h3>Controls</h3>
+      <ul>
+        <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> move</li>
+        <li><kbd>&darr;</kbd> soft drop</li>
+        <li><kbd>&uarr;</kbd> / <kbd>X</kbd> rotate clockwise</li>
+        <li><kbd>Z</kbd> rotate counter-clockwise</li>
+        <li><kbd>Space</kbd> hard drop</li>
+        <li><kbd>P</kbd> pause</li>
+      </ul>
+    </footer>
+
+    <div class="overlay hidden" id="overlay">
+      <div class="overlay-card">
+        <h2 id="overlay-title">Game Over</h2>
+        <p id="overlay-subtitle"></p>
+        <button id="overlay-btn" class="primary">Play Again</button>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
